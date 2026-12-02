@@ -93,6 +93,12 @@ Optional:
 - `TRUSTCHECK_VISION=basic`: skip CLIP and use pixel-level photo checks only.
 - Docker: `docker build -t trustcheck .` (add `--build-arg WITH_CLIP=1` for CLIP).
 
+### Deploy (free)
+
+The repo includes a [Render](https://render.com) Blueprint (`render.yaml`). In Render, go to
+**New → Blueprint**, pick this repo and click **Apply**. The free instance (512 MB) runs without CLIP,
+so photos get the pixel-level checks. Free instances sleep when idle, so the first request takes about a minute.
+
 ## API
 
 | Method | Path | |

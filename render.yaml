@@ -1,0 +1,17 @@
+# Render Blueprint: free Docker web service built from this repo.
+# render.com -> New -> Blueprint -> pick this repo -> Apply.
+services:
+  - type: web
+    name: trustcheck
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # Free instances have 512 MB RAM: too small for torch/CLIP, so use pixel-level photo checks.
+      - key: TRUSTCHECK_VISION
+        value: basic
+      # Optional: set in the Render dashboard for LLM-written hotel summaries.
+      - key: GROQ_API_KEY
+        sync: false
