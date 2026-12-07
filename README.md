@@ -5,6 +5,8 @@ score with what recent guests actually say, looks for fake-review patterns and c
 photos against guest photos. The result is one transparent 0–100 trust score with the evidence
 behind every point.
 
+**Live demo: https://trustcheck-q7kw.onrender.com** (free hosting, so the first visit can take up to a minute to wake up)
+
 ![Hotel list with trust grades and map](docs/home.jpg)
 
 ## Why
@@ -45,9 +47,9 @@ Text model: TF-IDF (word + char n-grams) → Ridge regression, one per target. I
 
 *Baseline = always predict the training mean.*
 
-Across 36 European hotels (10,644 Booking.com reviews), 5 get grade C or D. For example,
+Across 36 European hotels (10,546 Booking.com reviews), 4 get grade C or D. For example,
 **NH Carlton Amsterdam** (grade D, 47/100) lists 7.0 while recent guests average 6.0, and
-complaints about smell, dirty linen and construction run at 2.5–6× the dataset rate.
+complaints about bad smell, dirty linen and broken AC run at 4–5× the dataset rate.
 
 ## Architecture
 

@@ -68,7 +68,7 @@ def fetch_booking(hotels_per_city: int = 6, max_reviews: int = 300) -> pd.DataFr
     # Spread picks across the score range per city, so the app shows good AND bad hotels.
     picks = []
     for city in CITIES:
-        h = hotels[(hotels.city == city) & (hotels.n >= 250)].sort_values("avg")
+        h = hotels[(hotels.city == city) & (hotels.n >= 250)].sort_values(["avg", "Hotel_Name"], kind="stable")
         if h.empty:
             continue
         idx = np.linspace(0, len(h) - 1, min(hotels_per_city, len(h))).round().astype(int)
