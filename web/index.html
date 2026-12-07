@@ -3,34 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Trustcheck · Hotel listing trust</title>
-  <meta name="description" content="Can you trust this hotel's rating? Review-text models, rating drift and photo matching in one score.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f6f5c'/><path d='M9 16.5l4.5 4.5L23 11' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <title>Trustcheck · Know the hotel before you book it</title>
+  <meta name="description" content="We read every review and compare a hotel's listed score with what recent guests really say. Trust grades for 36 European hotels.">
+  <meta name="theme-color" content="#cfe6fb">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230a66c2'/><path d='M16 6l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9z' fill='white'/><path d='M12.5 15.8l2.4 2.4 4.6-4.8' stroke='%230a66c2' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#/">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8"/><path d="M9 16.5l4.5 4.5L23 11"/></svg>
-      </span>
-      Trustcheck
-    </a>
-    <nav>
-      <a href="#/" data-nav="hotels">Hotels</a>
-      <a href="#/check" data-nav="check">Check a listing</a>
-      <a href="#/model" data-nav="model">How it works</a>
-    </nav>
+  <a class="skip" href="#app">Skip to content</a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#/" aria-label="Trustcheck home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9"/><path class="shield" d="M16 6l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9z"/><path class="tick" d="M12.5 15.8l2.4 2.4 4.6-4.8"/></svg>
+        <span>trust<b>check</b></span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#/" data-nav="hotels">Hotels</a>
+        <a href="#/model" data-nav="model">How it works</a>
+        <a class="btn btn-primary btn-sm" href="#/check" data-nav="check">Check a listing</a>
+      </nav>
+    </div>
   </header>
-  <main id="app" aria-live="polite"></main>
+  <main id="app" tabindex="-1"></main>
   <footer class="footer">
-    Built on 20K real reviews: Booking.com Europe (hotels) and TripAdvisor (model training).
-    Scores are signals, not verdicts.
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="#/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9"/><path class="shield" d="M16 6l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V9z"/><path class="tick" d="M12.5 15.8l2.4 2.4 4.6-4.8"/></svg><span>trust<b>check</b></span></a>
+        <p>Trust grades for hotel listings, built from what guests actually wrote. Scores are signals, not verdicts.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <a href="#/">Hotels</a>
+        <a href="#/check">Check a listing</a>
+        <a href="#/model">How it works</a>
+      </div>
+      <div>
+        <h2>Data</h2>
+        <a href="https://huggingface.co/datasets/Dricz/515k-Hotel-Reviews-In-Europe" rel="noopener">Booking.com Europe reviews</a>
+        <a href="https://huggingface.co/datasets/jniimi/tripadvisor-review-rating" rel="noopener">TripAdvisor aspect ratings</a>
+        <a href="https://www.openstreetmap.org/copyright" rel="noopener">Maps © OpenStreetMap</a>
+      </div>
+      <div>
+        <h2>Project</h2>
+        <a href="https://github.com/vanjaritejas/hotel-multimodal-rating" rel="noopener">Source on GitHub</a>
+        <a href="/docs">API docs</a>
+      </div>
+    </div>
   </footer>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="app.js" type="module"></script>
+  <script src="app.js?v=2" type="module"></script>
 </body>
 </html>

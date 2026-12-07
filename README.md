@@ -74,7 +74,7 @@ Hugging Face parquet ──(HTTP range reads, only needed columns/row groups)─
 | NLP | scikit-learn (TF-IDF, Ridge), keyword lexicons, optional LLM summary (Groq or Claude) |
 | Vision | OpenCV, open_clip ViT-B-32 (LAION-2B), zero-shot tagging |
 | Backend | FastAPI, SQLite |
-| Frontend | HTML/CSS/JS with no build step, Leaflet map, hand-drawn SVG charts |
+| Frontend | HTML/CSS/JS with no build step, Leaflet map, OpenStreetMap thumbnails, SVG charts; design rules in `DESIGN.md` |
 | Ops | pytest (offline synthetic fixtures), GitHub Actions CI, Docker |
 
 ## Run it
